@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Dual Glow Interface</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+height:100vh;
+width:100vw;
+overflow:hidden;
+position:relative;
+color:white;
+}
+
+/* GLOW BACKGROUND */
+
+.glow-bg{
+position:absolute;
+width:800px;
+height:800px;
+border-radius:50%;
+filter:blur(80px);
+z-index:1;
+opacity:0.6;
+pointer-events:none;
+}
+
+.glow-top-right{
+top:-150px;
+right:-150px;
+background: radial-gradient(circle, rgba(100, 50, 255, 0.8) 0%, rgba(0,0,0,0) 70%);
+animation: float-tr 8s ease-in-out infinite alternate;
+}
+
+.glow-bottom-left{
+bottom:-150px;
+left:-150px;
+background: radial-gradient(circle, rgba(255, 50, 100, 0.6) 0%, rgba(0,0,0,0) 70%);
+animation: float-bl 8s ease-in-out infinite alternate;
+}
+
+/* MAIN */
+
+main{
+position:relative;
+z-index:10;
+height:100%;
+width:100%;
+padding:120px 8%;
+}
+
+/* HERO */
+
+.hero-section{
+display:flex;
+align-items:center;
+justify-content:space-between;
+width:100%;
+height:60vh;
+}
+
+/* LEFT TEXT */
+
+.left-content{
+max-width:600px;
+}
+
+h1{
+font-size:5rem;
+line-height:1.1;
+background: linear-gradient(120deg, #ffffff, #666666);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:10px;
+letter-spacing:-2px;
+}
+
+h2{
+font-size:1.5rem;
+font-weight:300;
+color:rgba(255,255,255,0.6);
+}
+
+/* RIGHT IMAGE */
+
+.right-image img{
+width:300px;
+border-radius:20px;
+display:block;
+}
+
+/* CARDS */
+
+.slider-area{
+width:100%;
+height:30vh;
+display:flex;
+align-items:center;
+overflow-x:auto;
+margin-top:20px;
+}
+
+.slider-area::-webkit-scrollbar{
+display:none;
+}
+
+.card{
+min-width:300px;
+height:180px;
+background: rgba(255, 255, 255, 0.05);
+border:1px solid rgba(255, 255, 255, 0.1);
+backdrop-filter:blur(10px);
+border-radius:15px;
+margin-right:25px;
+padding:25px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+transition:0.3s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-5px);
+background: rgba(255, 255, 255, 0.1);
+border-color: rgba(255, 255, 255, 0.4);
+box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.card h3{
+font-size:1.5rem;
+}
+
+.card p{
+font-size:0.95rem;
+color:rgba(255,255,255,0.5);
+margin-top:5px;
+}
+
+.arrow{
+align-self:flex-end;
+font-size:1.8rem;
+}
+
+/* ANIMATIONS */
+
+@keyframes float-tr{
+0%{transform:translate(0,0);}
+100%{transform:translate(-30px,30px);}
+}
+
+@keyframes float-bl{
+0%{transform:translate(0,0);}
+100%{transform:translate(30px,-30px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow-bg glow-top-right"></div>
+<div class="glow-bg glow-bottom-left"></div>
+
+<main>
+
+<div class="hero-section">
+
+<div class="left-content">
+<h1>SAKSHAM<br>SHARMA</h1>
+<h2>Computer Science Student | Aspiring Software Developer</h2>
+</div>
+
+<div class="right-image">
+<img src="myphoto.png" alt="Profile Picture">
+</div>
+
+</div>
+
+<div class="slider-area">
+
+<a href="projects.html">
+<div class="card">
+    <div>
+        <h3>Projects I've Done</h3>
+        <p>View my recent work</p>
+    </div>
+    <div class="arrow">&rarr;</div>
+</div>
+</a>
+
+<a href="about.html">
+<div class="card">
+    <div>
+        <h3>About Me</h3>
+        <p>My Education and All</p>
+    </div>
+    <div class="arrow">&rarr;</div>
+</div>
+</a>
+
+<a href="goals.html">
+<div class="card">
+    <div>
+        <h3>What I Want To Do</h3>
+        <p>Future goals</p>
+    </div>
+    <div class="arrow">&rarr;</div>
+</div>
+</a>
+
+</div>
+
+</main>
+
+</body>
+</html>

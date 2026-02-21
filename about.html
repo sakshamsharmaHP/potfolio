@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+height:100vh;
+width:100vw;
+overflow:hidden;
+position:relative;
+color:white;
+}
+
+/* SAME GLOW */
+
+.glow-bg{
+position:absolute;
+width:800px;
+height:800px;
+border-radius:50%;
+filter:blur(80px);
+z-index:1;
+opacity:0.6;
+pointer-events:none;
+}
+
+.glow-top-right{
+top:-150px;
+right:-150px;
+background: radial-gradient(circle, rgba(100, 50, 255, 0.8) 0%, rgba(0,0,0,0) 70%);
+animation: float-tr 8s ease-in-out infinite alternate;
+}
+
+.glow-bottom-left{
+bottom:-150px;
+left:-150px;
+background: radial-gradient(circle, rgba(255, 50, 100, 0.6) 0%, rgba(0,0,0,0) 70%);
+animation: float-bl 8s ease-in-out infinite alternate;
+}
+
+main{
+position:relative;
+z-index:10;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+.about-box{
+background: rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+border-radius:20px;
+padding:40px;
+width:500px;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.about-box h1{
+margin-bottom:20px;
+font-size:2.5rem;
+}
+
+.about-box p{
+margin-bottom:12px;
+color:rgba(255,255,255,0.7);
+}
+
+.about-box a{
+color:#9b7bff;
+text-decoration:none;
+}
+
+.about-box a:hover{
+text-decoration:underline;
+}
+
+.back-btn{
+margin-top:20px;
+display:inline-block;
+padding:10px 20px;
+border:1px solid rgba(255,255,255,0.3);
+border-radius:20px;
+text-decoration:none;
+color:white;
+}
+
+.back-btn:hover{
+background:white;
+color:black;
+}
+
+@keyframes float-tr{
+0%{transform:translate(0,0);}
+100%{transform:translate(-30px,30px);}
+}
+
+@keyframes float-bl{
+0%{transform:translate(0,0);}
+100%{transform:translate(30px,-30px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow-bg glow-top-right"></div>
+<div class="glow-bg glow-bottom-left"></div>
+
+<main>
+
+<div class="about-box">
+
+<h1>About Me</h1>
+
+<p><b>Name:</b> Saksham Sharma</p>
+
+<p><b>Location:</b> SHIMLA</p>
+
+<p><b>10th:</b> MRA D.A.V PUBLIC SCHOOL</p>
+
+<p><b>12th:</b> MRA D.A.V PUBLIC SCHOOL </p>
+
+<p><b>Currently:</b> B.Tech CSE (AI & ML) Intg</p>
+
+<p><b>Mobile:</b> +91 8091830432</p>
+
+<p><b>GitHub:</b> 
+<a href="https://github.com/sakshamsharma123" target="_blank">
+github.com/sakshamsharma123
+</a>
+</p>
+
+<p><b>LinkedIn:</b> 
+<a href="https://linkedin.com/in/sakshamsharma123" target="_blank">
+linkedin.com/in/sakshamsharma123
+</a>
+</p>
+
+<a href="index.html" class="back-btn">⬅ Back</a>
+
+</div>
+
+</main>
+
+</body>
+</html>
